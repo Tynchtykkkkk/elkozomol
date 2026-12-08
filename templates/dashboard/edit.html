@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ r.number }}{% endblock %}
+{% block content %}<section class="wrap section"><h1>{{ r.number }} · {{ r.title }}</h1>{% include "dashboard/_nav.html" %}
+<div class="two-col">
+<form method="post" enctype="multipart/form-data" class="card pad" novalidate>{% csrf_token %}{% include "_form_fields.html" %}<button class="btn btn-red">{{ T.save }}</button> <a class="btn btn-outline" href="{{ r.get_absolute_url }}">{{ T.open }}</a></form>
+<div>
+<form method="post" action="{% url 'dashboard:status' r.pk %}" enctype="multipart/form-data" class="card pad">{% csrf_token %}<h3>{{ T.change_status }}</h3>{% include "_form_fields.html" with form=status_form %}<button class="btn btn-red">{{ T.save }}</button></form>
+<div class="card pad"><h3>{{ T.history }}</h3><ul class="timeline">{% for h in history %}<li><span class="badge s-{{ h.new_status }}">{{ ST|get:h.new_status }}</span> <span class="muted">{{ h.created|date:"d.m.Y H:i" }}{% if h.changed_by %} · {{ h.changed_by.username }}{% endif %}{% if h.comment %} · {{ h.comment }}{% endif %}</span></li>{% endfor %}</ul></div>
+</div></div></section>{% endblock %}

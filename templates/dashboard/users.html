@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ T.dash_users }}{% endblock %}
+{% block content %}<section class="wrap section"><h1>{{ T.dash_title }}</h1>{% include "dashboard/_nav.html" %}
+<div class="table-wrap"><table class="table"><thead><tr><th>{{ T.f_username }}</th><th>{{ T.f_email }}</th><th>{{ T.role }}</th><th>{{ T.reports_count }}</th><th>{{ T.joined }}</th></tr></thead><tbody>
+{% for u in users.object_list %}<tr><td>{{ u.username }}</td><td>{{ u.email }}</td>
+<td>{% if IS_ADMIN and u != request.user %}<form method="post" action="{% url 'dashboard:role' u.pk %}" class="inline">{% csrf_token %}<select name="role" class="form-select sm"><option value="user" {% if u.profile.role == 'user' %}selected{% endif %}>{{ T.role_user }}</option><option value="moderator" {% if u.profile.role == 'moderator' %}selected{% endif %}>{{ T.role_moderator }}</option><option value="admin" {% if u.profile.role == 'admin' %}selected{% endif %}>{{ T.role_admin }}</option></select> <button class="btn btn-sm btn-outline">OK</button></form>
+{% else %}{{ u.profile.role }}{% endif %}</td><td>{{ u.report_count }}</td><td>{{ u.date_joined|date:"d.m.Y" }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% with page=users qs="" %}{% include "_pager.html" %}{% endwith %}</section>{% endblock %}

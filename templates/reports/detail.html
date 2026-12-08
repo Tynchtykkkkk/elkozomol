@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load ek static %}{% block title %}{{ r.title }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
+{% block content %}<section class="wrap section detail">
+  <div class="detail-main">
+    <div class="meta"><span class="chip">{{ CATS|icon:r.category }} {{ CAT|get:r.category }}</span><span class="badge s-{{ r.status }}">{{ ST|get:r.status }}</span><span class="muted">{{ r.number }}</span></div>
+    <h1>{{ r.title }}</h1>
+    {% if r.after_photo %}<div class="ba"><figure><figcaption>{{ T.before }}</figcaption>{% if r.photo %}<img src="{{ r.photo.url }}" alt="">{% endif %}</figure><figure><figcaption>{{ T.after }}</figcaption><img src="{{ r.after_photo.url }}" alt=""></figure></div>
+    {% elif r.photo %}<img class="hero-photo" src="{{ r.photo.url }}" alt="">{% endif %}
+    <p class="desc">{{ r.description|linebreaksbr }}</p>
+    <h3>{{ T.history }}</h3>
+    <ul class="timeline">{% for h in history %}<li><span class="badge s-{{ h.new_status }}">{{ ST|get:h.new_status }}</span> <span class="muted">{{ h.created|date:"d.m.Y H:i" }}{% if h.comment %} · {{ h.comment }}{% endif %}</span></li>{% endfor %}</ul>
+  </div>
+  <aside class="detail-side">
+    <div class="card pad center"><div class="big">{{ r.vote_total }}</div><div class="muted">{{ T.votes }}</div>
+      {% if user.is_authenticated %}<form method="post" action="{% url 'reports:vote' r.pk %}">{% csrf_token %}<button class="btn {% if voted %}btn-outline{% else %}btn-red{% endif %} btn-block">{% if voted %}{{ T.unsupport }}{% else %}👍 {{ T.support }}{% endif %}</button></form>
+      {% else %}<a class="btn btn-red btn-block" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{{ T.login_to_vote }}</a>{% endif %}
+    </div>
+    <div class="card pad"><dl>
+      <dt>{{ T.author }}</dt><dd>{% if r.author %}{{ r.author.first_name|default:r.author.username }}{% else %}—{% endif %}</dd>
+      <dt>{{ T.location }}</dt><dd>{{ r.city }}{% if r.district %}, {{ r.district }}{% endif %}{% if r.address %}<br>{{ r.address }}{% endif %}</dd>
+      <dt>{{ T.f_urgency }}</dt><dd>{% if r.urgency == 3 %}{{ T.urg_3 }}{% elif r.urgency == 2 %}{{ T.urg_2 }}{% else %}{{ T.urg_1 }}{% endif %}</dd>
+      <dt>{{ T.created }}</dt><dd>{{ r.created|date:"d.m.Y H:i" }}</dd>
+    </dl></div>
+    <div id="mini-map" class="mini-map" data-lat="{{ r.lat|stringformat:'f' }}" data-lng="{{ r.lng|stringformat:'f' }}" data-cat="{{ r.category }}"></div>
+  </aside>
+</section>{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script src="{% static 'js/detail.js' %}"></script>{% endblock %}

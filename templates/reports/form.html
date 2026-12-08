@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load static %}{% block title %}{{ T.report_new_title }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
+{% block content %}<section class="wrap narrow section"><h1>{{ T.report_new_title }}</h1>
+<form method="post" enctype="multipart/form-data" class="card pad" novalidate>{% csrf_token %}
+  {% for e in form.non_field_errors %}<p class="err">{{ e }}</p>{% endfor %}
+  {% with f=form.title %}{% include "_field.html" %}{% endwith %}
+  {% with f=form.description %}{% include "_field.html" %}{% endwith %}
+  {% with f=form.category %}{% include "_field.html" %}{% endwith %}
+  <div class="row2">{% with f=form.city %}{% include "_field.html" %}{% endwith %}{% with f=form.district %}{% include "_field.html" %}{% endwith %}</div>
+  <datalist id="city-list">{% for c in form.cities %}<option value="{{ c }}">{% endfor %}</datalist>
+  {% with f=form.address %}{% include "_field.html" %}{% endwith %}
+  <p class="muted">{{ T.map_pick_hint }}</p>
+  <div id="pick-map" class="pick-map"></div>
+  <button type="button" class="btn btn-outline btn-sm" id="locate">📍 {{ T.locate_me }}</button>
+  <div class="row2">{% with f=form.lat %}{% include "_field.html" %}{% endwith %}{% with f=form.lng %}{% include "_field.html" %}{% endwith %}</div>
+  <div id="dup-box" class="dup" hidden></div>
+  {% with f=form.photo %}{% include "_field.html" %}{% endwith %}
+  <button class="btn btn-red btn-lg btn-block">{{ T.send_report }}</button>
+</form></section>{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script src="{% static 'js/report_form.js' %}"></script>{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block title %}{{ T.profile_title }}{% endblock %}
+{% block content %}<section class="wrap section"><h1>{{ T.profile_title }}</h1>
+<div class="tabs">
+  <a class="{% if tab == 'profile' %}on{% endif %}" href="?tab=profile">{{ T.tab_profile }}</a>
+  <a class="{% if tab == 'my' %}on{% endif %}" href="?tab=my">{{ T.tab_my }}</a>
+  <a class="{% if tab == 'supported' %}on{% endif %}" href="?tab=supported">{{ T.tab_supported }}</a>
+  <a class="{% if tab == 'stats' %}on{% endif %}" href="?tab=stats">{{ T.tab_stats }}</a>
+</div>
+{% if tab == 'my' %}
+  {% if mine %}<div class="grid">{% for r in mine %}{% include "_report_card.html" %}{% endfor %}</div>{% else %}<p class="muted">{{ T.nothing_found }}</p>{% endif %}
+{% elif tab == 'supported' %}
+  {% if supported %}<div class="grid">{% for r in supported %}{% include "_report_card.html" %}{% endfor %}</div>{% else %}<p class="muted">{{ T.nothing_found }}</p>{% endif %}
+{% elif tab == 'stats' %}
+  <div class="stats">
+    <div class="card stat"><b>{{ stats.total }}</b><span>{{ T.my_total }}</span></div>
+    <div class="card stat"><b>{{ stats.solved }}</b><span>{{ T.my_solved }}</span></div>
+    <div class="card stat"><b>{{ stats.votes_got }}</b><span>{{ T.my_votes_got }}</span></div>
+    <div class="card stat"><b>{{ stats.supported }}</b><span>{{ T.my_supported }}</span></div>
+  </div>
+{% else %}
+  <div class="card pad profile">
+    <dl>
+      <dt>{{ T.f_username }}</dt><dd>{{ user.username }}</dd>
+      <dt>{{ T.f_first_name }}</dt><dd>{{ user.first_name|default:"—" }}</dd>
+      <dt>{{ T.f_email }}</dt><dd>{{ user.email|default:"—" }}</dd>
+      <dt>{{ T.role }}</dt><dd>{% if IS_ADMIN %}{{ T.role_admin }}{% elif IS_MOD %}{{ T.role_moderator }}{% else %}{{ T.role_user }}{% endif %}</dd>
+      <dt>{{ T.member_since }}</dt><dd>{{ user.date_joined|date:"d.m.Y" }}</dd>
+    </dl>
+    <a class="btn btn-outline" href="{% url 'accounts:profile_edit' %}">{{ T.edit_profile }}</a>
+  </div>
+{% endif %}
+</section>{% endblock %}

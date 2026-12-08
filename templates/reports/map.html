@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load static %}{% block title %}{{ T.nav_map }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
+{% block content %}<section class="wrap section"><h1>{{ T.nav_map }}</h1>
+<div class="filters card">
+  <select class="form-select" id="f_category"><option value="">{{ T.all_categories }}</option>{% for c, l in CAT.items %}<option value="{{ c }}">{{ l }}</option>{% endfor %}</select>
+  <select class="form-select" id="f_city"><option value="">{{ T.all_cities }}</option>{% for c in cities %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select>
+  <select class="form-select" id="f_status"><option value="">{{ T.all_statuses }}</option>{% for s, l in ST.items %}<option value="{{ s }}">{{ l }}</option>{% endfor %}</select>
+  <span class="muted" id="map-count"></span>
+</div>
+<div id="map" class="big-map"></div></section>{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script src="{% static 'js/map.js' %}"></script>{% endblock %}

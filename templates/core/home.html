@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load ek static %}
+{% block content %}
+<section class="hero"><div class="wrap hero-in">
+  <div class="hero-text">
+    <h1>{{ T.hero_title }}</h1>
+    <p class="lead">{{ T.hero_sub }}</p>
+    <div class="btns"><a class="btn btn-red btn-lg" href="{% url 'reports:create' %}">{{ T.btn_report }}</a><a class="btn btn-outline btn-lg" href="{% url 'reports:map' %}">{{ T.btn_map }}</a></div>
+  </div>
+  <div class="hero-art"><img class="kg-img" src="{% static 'img/kyrgyzstan.svg' %}" alt="Карта Кыргызстана"></div>
+</div></section>
+
+<section class="wrap stats">
+  <div class="card stat"><b data-count="{{ stats.total }}">{{ stats.total }}</b><span>{{ T.st_total }}</span></div>
+  <div class="card stat"><b data-count="{{ stats.solved }}">{{ stats.solved }}</b><span>{{ T.st_solved }}</span></div>
+  <div class="card stat"><b data-count="{{ stats.review }}">{{ stats.review }}</b><span>{{ T.st_review }}</span></div>
+  <div class="card stat"><b data-count="{{ stats.active }}">{{ stats.active }}</b><span>{{ T.st_active }}</span></div>
+</section>
+
+<section class="wrap section"><h2>{{ T.h_categories }}</h2>
+  <div class="cat-grid">{% for c in categories %}<a class="card cat" href="{% url 'reports:list' %}?category={{ c.code }}"><span class="cat-ic" style="background:{{ CATS|color:c.code }}22">{{ CATS|icon:c.code }}</span><b>{{ CAT|get:c.code }}</b><span class="muted">{{ c.n }}</span></a>{% endfor %}</div>
+</section>
+
+<section class="wrap section"><div class="sec-head"><h2>{{ T.h_latest }}</h2><a href="{% url 'reports:list' %}">{{ T.view_all }} →</a></div>
+  {% if latest %}<div class="grid">{% for r in latest %}{% include "_report_card.html" %}{% endfor %}</div>{% else %}<p class="muted">{{ T.nothing_found }}</p>{% endif %}
+</section>
+
+<section class="wrap section"><h2>{{ T.h_how }}</h2>
+  <div class="how">
+    <div class="card"><span class="num">1</span><h3>{{ T.how1_t }}</h3><p class="muted">{{ T.how1_d }}</p></div>
+    <div class="card"><span class="num">2</span><h3>{{ T.how2_t }}</h3><p class="muted">{{ T.how2_d }}</p></div>
+    <div class="card"><span class="num">3</span><h3>{{ T.how3_t }}</h3><p class="muted">{{ T.how3_d }}</p></div>
+    <div class="card"><span class="num">4</span><h3>{{ T.how4_t }}</h3><p class="muted">{{ T.how4_d }}</p></div>
+  </div>
+</section>
+
+<section class="wrap section"><div class="cta"><h2>{{ T.cta_title }}</h2><p>{{ T.cta_text }}</p><a class="btn btn-white btn-lg" href="{% url 'reports:create' %}">{{ T.btn_report }}</a></div></section>
+{% endblock %}

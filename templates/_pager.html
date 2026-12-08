@@ -1,0 +1,5 @@
+{% if page.paginator.num_pages > 1 %}<nav class="pager">
+{% if page.has_previous %}<a class="btn btn-outline btn-sm" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page.previous_page_number }}">← {{ T.prev }}</a>{% endif %}
+<span>{{ T.page }} {{ page.number }} / {{ page.paginator.num_pages }}</span>
+{% if page.has_next %}<a class="btn btn-outline btn-sm" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page.next_page_number }}">{{ T.next }} →</a>{% endif %}
+</nav>{% endif %}

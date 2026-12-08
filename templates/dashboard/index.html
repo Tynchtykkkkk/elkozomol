@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load static %}{% block title %}{{ T.dash_title }}{% endblock %}
+{% block content %}<section class="wrap section"><h1>{{ T.dash_title }}</h1>{% include "dashboard/_nav.html" %}
+<div class="stats five">
+  <div class="card stat"><b>{{ stats.total }}</b><span>{{ T.st_total }}</span></div>
+  <div class="card stat"><b>{{ stats.new }}</b><span>{{ T.status_new }}</span></div>
+  <div class="card stat"><b>{{ stats.active }}</b><span>{{ T.st_active }}</span></div>
+  <div class="card stat"><b>{{ stats.solved }}</b><span>{{ T.st_solved }}</span></div>
+  <div class="card stat"><b>{{ stats.users }}</b><span>{{ T.users_total }}</span></div>
+</div>
+<div class="charts">
+  <div class="card pad"><h3>{{ T.ch_cat }}</h3><div class="chart-box"><canvas id="ch-cat"></canvas></div></div>
+  <div class="card pad"><h3>{{ T.ch_monthly }}</h3><div class="chart-box"><canvas id="ch-month"></canvas></div></div>
+  <div class="card pad"><h3>{{ T.ch_solved }}</h3><div class="chart-box"><canvas id="ch-solved"></canvas></div></div>
+  <div class="card pad"><h3>{{ T.ch_city }}</h3><div class="chart-box"><canvas id="ch-city"></canvas></div></div>
+  <div class="card pad wide"><h3>{{ T.ch_geo }}</h3><div class="chart-box tall"><canvas id="ch-geo"></canvas></div></div>
+</div>
+<p class="muted center" id="no-data" hidden>{{ T.no_data }}</p>
+</section>{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script><script src="{% static 'js/dashboard.js' %}" data-url="{% url 'dashboard:stats' %}"></script>{% endblock %}

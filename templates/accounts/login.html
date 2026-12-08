@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}{{ T.login_title }}{% endblock %}
+{% block content %}<section class="wrap auth"><div class="card pad"><h1>{{ T.login_title }}</h1>
+<form method="post" novalidate>{% csrf_token %}{% include "_form_fields.html" %}<input type="hidden" name="next" value="{{ next }}"><button class="btn btn-red btn-block">{{ T.nav_login }}</button></form>
+<p class="muted center">{{ T.no_account }} <a href="{% url 'accounts:register' %}">{{ T.nav_register }}</a></p></div></section>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}{{ T.dash_reports }}{% endblock %}
+{% block content %}<section class="wrap section"><h1>{{ T.dash_title }}</h1>{% include "dashboard/_nav.html" %}
+{% include "_filters.html" %}
+<p class="muted">{{ T.found }}: {{ page.paginator.count }}</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>№</th><th>{{ T.f_title }}</th><th>{{ T.f_city }}</th><th>{{ T.f_category }}</th><th>{{ T.f_status }}</th><th>👍</th><th></th></tr></thead><tbody>
+{% for r in page.object_list %}<tr>
+<td>{{ r.number }}</td><td><a href="{{ r.get_absolute_url }}">{{ r.title }}</a></td><td>{{ r.city }}</td><td>{{ CAT|get:r.category }}</td>
+<td><form method="post" action="{% url 'dashboard:status' r.pk %}" class="inline">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><select name="status" class="form-select sm">{% for s, l in ST.items %}<option value="{{ s }}" {% if s == r.status %}selected{% endif %}>{{ l }}</option>{% endfor %}</select> <button class="btn btn-sm btn-outline">OK</button></form></td>
+<td>{{ r.vote_total }}</td>
+<td class="actions"><a class="btn btn-sm btn-outline" href="{% url 'dashboard:edit' r.pk %}">{{ T.edit }}</a>
+{% if IS_ADMIN %}<form method="post" action="{% url 'dashboard:delete' r.pk %}" class="inline" onsubmit="return confirm('{{ T.delete_confirm|escapejs }}')">{% csrf_token %}<button class="btn btn-sm btn-danger">{{ T.delete }}</button></form>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="7" class="muted">{{ T.nothing_found }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% include "_pager.html" %}</section>{% endblock %}

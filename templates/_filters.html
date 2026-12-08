@@ -1,0 +1,8 @@
+<form method="get" class="filters card">
+  <input class="form-control" type="search" name="q" value="{{ request.GET.q }}" placeholder="{{ T.search_ph }}">
+  <select class="form-select" name="category"><option value="">{{ T.all_categories }}</option>{% for c, l in CAT.items %}<option value="{{ c }}" {% if request.GET.category == c %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select class="form-select" name="city"><option value="">{{ T.all_cities }}</option>{% for c in cities %}<option value="{{ c }}" {% if request.GET.city == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+  <select class="form-select" name="status"><option value="">{{ T.all_statuses }}</option>{% for s, l in ST.items %}<option value="{{ s }}" {% if request.GET.status == s %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  {% if sort_box %}<select class="form-select" name="sort"><option value="priority">{{ T.sort_priority }}</option><option value="new" {% if request.GET.sort == "new" %}selected{% endif %}>{{ T.sort_new }}</option></select>{% endif %}
+  <button class="btn btn-red">{{ T.apply }}</button>
+</form>

@@ -1,0 +1,1 @@
+<div class="tabs"><a href="{% url 'dashboard:index' %}">{{ T.dash_stats }}</a><a href="{% url 'dashboard:reports' %}">{{ T.dash_reports }}</a><a href="{% url 'dashboard:users' %}">{{ T.dash_users }}</a>{% if IS_ADMIN %}<a href="/admin/">Django admin</a>{% endif %}</div>

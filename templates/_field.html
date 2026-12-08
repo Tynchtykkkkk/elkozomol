@@ -1,0 +1,1 @@
+<div class="field">{{ f.label_tag }}{{ f }}{% for e in f.errors %}<p class="err">{{ e }}</p>{% endfor %}{% if f.help_text %}<p class="help">{{ f.help_text|safe }}</p>{% endif %}</div>

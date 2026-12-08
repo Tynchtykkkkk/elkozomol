@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}{{ T.nav_reports }}{% endblock %}
+{% block content %}<section class="wrap section"><div class="sec-head"><h1>{{ T.nav_reports }}</h1><a class="btn btn-red" href="{% url 'reports:create' %}">{{ T.nav_report }}</a></div>
+{% include "_filters.html" with sort_box=True %}
+<p class="muted">{{ T.found }}: {{ page.paginator.count }}</p>
+{% if page.object_list %}<div class="grid">{% for r in page.object_list %}{% include "_report_card.html" %}{% endfor %}</div>{% else %}<p class="muted">{{ T.nothing_found }}</p>{% endif %}
+{% include "_pager.html" %}</section>{% endblock %}
